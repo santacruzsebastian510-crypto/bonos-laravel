@@ -97,6 +97,17 @@ class Bono
         return $s->fetchAll();
     }
 
+    /** Últimas solicitudes de hoy en adelante (todas las jornadas y estados activos) para el panel del administrador. */
+    public static function proximos(int $max = 25): array
+    {
+        $s = Database::pdo()->prepare("SELECT b.id, b.fecha, b.jornada, b.codigo AS bono, b.estado, b.categoria, b.creado_en, us.codigo, us.nombre
+                          FROM bonos b JOIN usuarios us ON us.id = b.usuario_id
+                         WHERE b.fecha >= CURDATE() AND b.estado IN ('solicitado','aprobado','entregado','no_recogido')
+                         ORDER BY b.creado_en DESC, b.id DESC LIMIT " . (int)$max);
+        $s->execute();
+        return $s->fetchAll();
+    }
+
     /** Lista del día para validar sin conexión. */
     public static function listaOffline(): array
     {

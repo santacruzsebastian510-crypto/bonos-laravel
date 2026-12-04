@@ -45,6 +45,7 @@ class AdminController extends Controller
             'qs' => http_build_query($filtro), 'hoy' => date('Y-m-d'),
             'ayer' => (new DateTime('yesterday'))->format('Y-m-d'),
             'titulo' => 'Administración',
+            'proximos' => $tab === 'dashboard' ? \App\Models\Bono::proximos() : [],
         ];
         if ($tab === 'categorias') {
             $datos['hoyCat'] = Estadistica::hoyPorCategoria();

@@ -5,6 +5,32 @@
   <div class="kpis" id="vivo-kpis" style="margin-top:12px"><span class="muted">Cargando…</span></div>
 </section>
 
+<section class="card">
+  <h2 style="margin-top:0">Solicitudes recientes</h2>
+  <?php if (!$proximos): ?>
+    <p class="muted">Todavía no hay solicitudes para hoy ni para los próximos días.</p>
+  <?php else: ?>
+  <div class="scroll"><table>
+    <thead><tr><th>Hora</th><th>Estudiante</th><th>Categoría</th><th>Fecha</th><th>Jornada</th><th>Bono</th><th>Estado</th></tr></thead>
+    <tbody>
+    <?php foreach ($proximos as $b): ?>
+      <tr>
+        <td><?= h(substr($b['creado_en'], 11, 5)) ?></td>
+        <td><?= h($b['nombre']) ?> <span class="muted sm">(<?= h($b['codigo']) ?>)</span></td>
+        <td><?= h(CATEGORIA_UNO[$b['categoria']] ?? $b['categoria']) ?></td>
+        <td><?= h(fecha_larga($b['fecha'])) ?></td>
+        <td><?= h(HORARIOS[$b['jornada']]['nombre']) ?></td>
+        <td><code><?= h($b['bono']) ?></code></td>
+        <td><?= h(['solicitado' => 'En revisión', 'aprobado' => 'Por entregar', 'entregado' => 'Entregado', 'no_recogido' => 'No recogido'][$b['estado']] ?? $b['estado']) ?></td>
+      </tr>
+    <?php endforeach; ?>
+    </tbody>
+  </table></div>
+  <p class="muted sm">Se actualiza sola cada 30 segundos. Para entregar un bono, ve a <a href="<?= url('validar') ?>">Entrega del día</a>.</p>
+  <script>setTimeout(function () { location.reload(); }, 30000);</script>
+  <?php endif; ?>
+</section>
+
 <?php if (!$rows): ?>
   <div class="alert info">No hay datos cerrados en ese rango de fechas.</div>
 <?php else: ?>
